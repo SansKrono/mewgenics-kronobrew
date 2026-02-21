@@ -1,0 +1,19 @@
+EmberBlade.merge {
+    name "Ember Blade"
+    desc "A blade forged in flame. Burns foes on contact."
+    rarity uncommon
+    kind weapon
+    frame 50
+    durability [
+        6 10
+    ]
+    set Molten
+
+    ability wp_GlassShard
+
+    passives {
+        AddStatusToBasicAttack {
+            Burn 1
+        }
+    }
+}

@@ -1,0 +1,14 @@
+LuckyCoin.merge {
+    name "Lucky Coin"
+    desc "A shiny coin that seems to give you an extra skip in your step."
+    rarity uncommon
+    kind trinket
+    frame 100
+
+    spd 1
+    
+    passives {
+        AddMovement 2
+    }
+}
+

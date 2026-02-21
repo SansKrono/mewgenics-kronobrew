@@ -1,0 +1,25 @@
+eyes.merge {
+    1100 {
+        desc "Eyes of molten fire. Basic attacks burn and deal fire damage."
+        passives {
+            AddStatusToBasicAttack {
+                Burn 1
+            }
+            AddElementsToBasicAttack Fire
+        }
+    }
+}
+
+body.merge {
+    1100 {
+        desc "A thick metallic shell. Reduces incoming damage but slows movement."
+        con 2
+        spd -1
+        shield 3
+
+        passives {
+            Brace 1
+            Metal 1
+        }
+    }
+}

@@ -1,0 +1,55 @@
+//COMMON BIRDS
+blackbird_pool.merge {
+	SpringShoes .5
+    LuckyCoin .5
+}
+pigeon_pool.merge {
+	SpringShoes .5
+    LuckyCoin .5
+}
+chicken_pool.merge {
+	SpringShoes .5
+    LuckyCoin .5
+}
+
+//UNCOMMON BIRDS
+dove_pool.merge {
+	SpringShoes .5
+    LuckyCoin .5
+}
+seagull_pool.merge {
+	SpringShoes .5
+    LuckyCoin .5
+}
+turkey_pool.merge {
+	SpringShoes .5
+    LuckyCoin .5
+}
+
+//RARE BIRDS
+hummingbird_pool.merge {
+	SpringShoes .5
+    LuckyCoin .5
+}
+raven_pool.merge {
+	SpringShoes .5
+    LuckyCoin .5
+}
+eagle_pool.append [
+	SpringShoes 1
+    LuckyCoin 1
+]
+
+//VERY RARE BIRDS
+cherub_pool.merge {
+	SpringShoes .5
+    LuckyCoin .5
+}
+mutant_pool.merge {
+	SpringShoes .5
+    LuckyCoin .5
+}
+harpy_pool.merge {
+	SpringShoes .5
+    LuckyCoin .5
+}

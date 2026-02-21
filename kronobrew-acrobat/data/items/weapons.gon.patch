@@ -1,0 +1,15 @@
+SpringShoes.merge {
+    name "Spring Shoes"
+    desc "Shoes fitted with coiled springs. Perfect for jumping."
+    rarity uncommon
+    kind weapon
+    frame 50
+    durability [
+        6 10
+    ]
+
+    passives {
+        AddMovement 1
+    }
+}
+

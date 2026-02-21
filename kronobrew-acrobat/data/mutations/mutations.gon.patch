@@ -1,0 +1,19 @@
+eyes.merge {
+    1100 {
+        desc "Large, springy peepers. You can see further and jump further."
+        passives {
+            AddMovement 1
+        }
+    }
+}
+
+body.merge {
+    1100 {
+        desc "Incredibly powerful hind legs. Gain increased speed and jump attacks deal extra damage."
+        spd 1
+
+        passives {
+            IncreaseJumpDamage 2
+        }
+    }
+}

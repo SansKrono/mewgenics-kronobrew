@@ -1,0 +1,274 @@
+// COMPLEX ABILITY TEMPLATES
+template_pull_attack.merge {
+    class RangedAttackAbility
+    
+    meta {
+        type_icon "ranged"
+    }
+
+    graphics {
+        animation shoot
+        projectile SpikeProjectile
+        lob_height 0
+        speed 15
+    }
+    
+    cost {
+        move_points 0
+        act_points 1
+    }
+    
+    target { 
+        target_mode tile
+        min_range 1
+        max_range 5
+        
+        min_aoe 0
+        max_aoe 0
+
+        knockback_mode pull_to_character
+        restrictions must_have_line_of_sight
+    }
+    
+    damage_instance {
+        damage 5+bonus_ranged_damage
+        knockback 2
+        type ranged
+    }
+}
+
+template_cone_spell.merge {
+    class AOESpellAbility
+    
+    meta {
+        type_icon "spell"
+    }
+
+    graphics {
+        animation attack
+        particle Spike
+        delay 0
+    }
+    
+    cost {
+        move_points 0
+        act_points 1
+    }
+    
+    target { 
+        target_mode direction
+        
+        aoe_mode cone
+        min_aoe 1
+        max_aoe 2
+        
+        aoe_considers_character_size true
+        aoe_excludes_self true
+
+        knockback_mode character_to_tile
+    }
+    
+    damage_instance {
+        type spell
+    }
+}
+
+template_piercing_beam.merge {
+    class LaserAbility
+    
+    meta {
+        type_icon "spell"
+    }
+
+    graphics {
+        animation meow
+        beam_clip thinlaser
+        beam_cap thinlasercap
+    }
+
+    cost {
+        move_points 0
+        act_points 1
+    }
+    
+    target { 
+        target_mode direction
+        min_aoe 1
+        max_aoe 10
+
+        knockback_mode target_to_tile
+        upgrade_straight_shot_to_piercing true
+    }
+    
+    damage_instance {
+        type spell
+        damage 5
+    }
+}
+
+template_nova_burst.merge {
+    class AOESpellAbility
+    
+    meta {
+        type_icon "spell"
+    }
+
+    graphics {
+        animation meow
+    }
+    
+    cost {
+        move_points 0
+        act_points 1
+    }
+    
+    target { 
+        target_mode none
+        aoe_mode square
+        min_aoe 0
+        max_aoe 3
+        aoe_excludes_self true
+        knockback_mode to_map_center
+    }
+    
+    damage_instance {
+        type spell
+        damage 5
+    }
+}
+
+template_chain_spell.merge {
+    class AOESpellAbility
+    
+    meta {
+        type_icon "spell"
+    }
+
+    graphics {
+        particle none
+        use_projectile true
+        projectile LightningBallProjectile
+        lob_height 1
+        speed 20
+    }
+    
+    cost {
+        move_points 0
+        act_points 1
+    }
+
+    target {
+        target_mode tile
+        max_aoe 0
+        max_range 5
+    }
+    
+    damage_instance {
+        damage 5
+        
+        effects {
+            ArcLightning {
+                stacks 10
+                enemies_only true
+                max_distance 3
+            }
+        }
+    }
+}
+
+template_teleport_strike.merge {
+    class JumpAttackAbility
+    
+    meta {
+        type_icon "movement"
+        is_move auto
+    }
+
+    graphics {
+        animation Default
+    }
+    
+    cost {
+        move_points 0
+        act_points 1
+    }
+    
+    target { 
+        target_mode tile
+        min_range 1
+        max_range 6
+        
+        aoe_mode standard
+        min_aoe 0
+        max_aoe 0
+        
+        aoe_considers_character_size true
+        aoe_excludes_self true
+
+        knockback_mode character_to_tile
+        restrictions must_be_moveable
+    }
+    
+    damage_instance {
+        damage 10+bonus_melee_damage
+        type melee
+    }
+}
+
+template_delayed_strike.merge {
+    class AOESpellAbility
+    
+    meta {
+        type_icon "spell"
+    }
+
+    cost {
+        move_points 0
+        act_points 1
+    }
+    
+    target {
+        target_mode tile
+        min_range 1
+        max_range 5
+        
+        min_aoe 0
+        max_aoe 1
+        
+        delayed_trigger true
+    }
+    
+    damage_instance {
+        damage 15
+        type spell
+    }
+}
+
+template_global_buff.merge {
+    class AOESpellAbility
+    
+    meta {
+        type_icon "buff"
+    }
+
+    graphics {
+        animation meow
+    }
+    
+    cost {
+        move_points 0
+        act_points 1
+    }
+    
+    target { 
+        target_mode none
+        aoe_mode all
+        aoe_restrictions allies_only
+    }
+    
+    damage_instance {
+        type status_spell
+        damage 0
+        cant_miss true
+    }
+}

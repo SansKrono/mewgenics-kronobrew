@@ -1,0 +1,12 @@
+general_!autorarity.append [
+    SpringShoes
+    LuckyCoin
+]
+
+weapons.append [
+    SpringShoes
+]
+
+trinkets.append [
+    LuckyCoin
+]
